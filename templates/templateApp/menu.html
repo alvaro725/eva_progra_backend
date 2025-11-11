@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú - Sabores de Chile</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f5f0;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      text-align: center;
+    }
+
+    h1 {
+      background: linear-gradient(90deg, #ff6b00, #ff8c1a);
+      color: white;
+      padding: 20px 0;
+      margin: 0 0 30px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      margin-bottom: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      margin: 0 12px;
+      font-weight: bold;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ff6b00;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    li {
+      background-color: white;
+      margin: 10px 0;
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    li:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .carrito-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #28a745;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-top: 30px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .carrito-btn:hover {
+      background-color: #1e7e34;
+      transform: scale(1.05);
+    }
+
+    .carrito-btn img {
+      width: 22px;
+      height: 22px;
+    }
+
+    #alerta {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #ff6b00;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 6px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      font-weight: 600;
+    }
+
+    #alerta.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍴 Menú - Sabores de Chile</h1>
+
+  <nav>
+    <a href="{% url 'inicio' %}">Inicio</a> |
+    <a href="{% url 'menu' %}">Menú</a> |
+    <a href="{% url 'carrito' %}">Carrito</a>
+  </nav>
+
+  <ul>
+    {% for producto in productos %}
+      <li>
+        <span>{{ producto.nombre }}</span>
+        <span>{{ producto.precio }} CLP</span>
+        <button 
+          class="boton" 
+          data-nombre="{{ producto.nombre }}" 
+          data-precio="{{ producto.precio }}"
+          onclick="agregarDesdeBoton(this)">
+          Agregar al carrito
+        </button>
+      </li>
+    {% empty %}
+      <li>No hay productos disponibles</li>
+    {% endfor %}
+  </ul>
+
+  <a class="carrito-btn" href="{% url 'carrito' %}">
+    <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Carrito">
+    Ir al Carrito
+  </a>
+
+  <div id="alerta"></div>
+
+  <script>
+    function agregarDesdeBoton(boton) {
+      const nombre = boton.dataset.nombre;
+      const precio = parseInt(boton.dataset.precio);
+      agregarAlCarrito(nombre, precio);
+    }
+
+    function agregarAlCarrito(nombre, precio) {
+      let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+      carrito.push({ nombre: nombre, precio: precio });
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+      mostrarAlerta(nombre + " agregado al carrito 🛒");
+    }
+
+    function mostrarAlerta(mensaje) {
+      const alerta = document.getElementById("alerta");
+      alerta.textContent = mensaje;
+      alerta.classList.add("visible");
+      setTimeout(() => alerta.classList.remove("visible"), 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+- instalar mypysql : pip install pymysql
+- crear una tabla dentro del workbench : restaurante
+-instalar jazzmin : pip install django-jazzmin
+- migraciones : python manage.py makemigrations 
+python manage.py migrate
+- crear superusuario : python manage.py createsuperuser
